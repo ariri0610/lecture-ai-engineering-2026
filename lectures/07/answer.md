@@ -5,19 +5,37 @@
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
 - STEP 3 の plan の最後の行：
+- `Plan: 36 to add, 0 to change, 0 to destroy.`
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+  # aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + filename         = "./.build/chat_lambda.zip"
+      + function_name    = "simplechat-chat"
+      + handler          = "index.lambda_handler"
+      + memory_size      = 128
+      + runtime          = "python3.14"
+      + timeout          = 30
 
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
+    }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：`Apply complete! Resources: 36 added, 0 changed, 0 destroyed.`
+- STEP 4 の `cloudfront_distribution_id`：`E3W3V83GIV10AC`
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：`HTTP/2 401`
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+2026-12-07T00:00:12.957000+00:00 Using model: us.amazon.nova-lite-v1:0
+2026-12-07T00:00:13.701000+00:00 Bedrock response: {"usage":{"inputTokens":1,"outputTokens":50,"totalTokens":51,"cacheReadInputTokenCount":0,"cacheWriteInputTokenCount":0}}
+2026-12-07T00:00:13.718000+00:00 REPORT Duration: 2764.72 ms Billed Duration: 3254 ms Memory Size: 128 MB Max Memory Used: 90 MB Init Duration: 488.55 ms
 ```
 
 - 気づき・疑問：

@@ -64,7 +64,7 @@
     - 推論合計：約 **$1.13 / 月**（無料利用枠を差し引く前）。会話履歴が長くなると入力トークン数が増える。Lambda、API Gateway、CloudFront、S3、CloudWatch Logs などの料金は含まない。
     - 料金の参照先：[Amazon Bedrock 料金ページ](https://aws.amazon.com/bedrock/pricing/)（2026-12-07 確認）
 - AI ツールを使った箇所と、自分で確かめた範囲：AI に記録の整理と月額計算を補助させた。Terraform state の一覧とログ3件、Terraform plan/apply の結果、未認証 API の 401、CloudFront の HTTP 200 をコマンドで確認。ブラウザでのログインと質問送信は自分で行い、画面に回答が出ることを確認した。
-- 気づき・疑問：
+- 気づき・疑問：業務で普段利用しているため特になし。
 
 ### 実装 の記録
 
